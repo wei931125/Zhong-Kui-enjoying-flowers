@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>賞花鍾馗</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #efe4da;
+            --text: #472b22;
+            --muted: #6f4335;
+            --frame-dark: #3b231b;
+            --radius: 28px;
+            --max-width: 980px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+
+        .page {
+            width: min(100%, calc(var(--max-width) + 48px));
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 28px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .painting-frame {
+            display: inline-block;
+            padding: 28px;
+            background-color: #fffcf8;
+            border: 15px solid var(--frame-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 16px rgba(0, 0, 0, 0.08),
+                0 32px 60px rgba(30, 20, 18, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .painting-frame:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 20px rgba(0, 0, 0, 0.11),
+                0 40px 72px rgba(30, 20, 18, 0.28);
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: "PMingLiU", "MingLiU", "Songti SC", serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            letter-spacing: 0.18em;
+            font-weight: 700;
+            color: #5a271f;
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #7c553b;
+        }
+
+        .info-panel {
+            margin-top: 38px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 36px rgba(30, 20, 18, 0.1);
+        }
+
+        .info-panel h2,
+        .analysis h2,
+        .summary h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.55rem, 2.7vw, 1.9rem);
+            letter-spacing: 0.08em;
+            color: #5a2d22;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #3d3027;
+        }
+
+        .info-table td {
+            padding: 14px 0;
+            vertical-align: top;
+            border: none;
+        }
+
+        .info-table td:first-child {
+            width: 38%;
+            font-weight: 700;
+            color: #5b4d40;
+        }
+
+        .info-table td:last-child {
+            color: #4c3f35;
+        }
+
+        .analysis {
+            margin-top: 36px;
+            display: grid;
+            gap: 30px;
+        }
+
+        .analysis-block {
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 35px rgba(30, 20, 18, 0.08);
+        }
+
+        .analysis-block .tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #4d2015;
+            color: rgba(240, 233, 227, 0.96);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .analysis-block p {
+            margin: 0 0 18px;
+            color: #3f3430;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .analysis-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary {
+            margin-top: 36px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(242, 234, 228, 0.96);
+            border-left: 6px solid #9f5e4a;
+        }
+
+        blockquote {
+            margin: 0;
+            color: #3f3330;
+            font-size: 1.05rem;
+            line-height: 1.95;
+        }
+
+        blockquote p {
+            margin: 0;
+            text-indent: 1.5em;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 24px 18px 42px;
+            }
+
+            .hero img {
+                border-radius: 22px;
+            }
+
+            .info-panel,
+            .analysis-block,
+            .summary {
+                padding: 24px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .info-table td:first-child {
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="painting-frame">
+                <img src="賞花鍾馗.png" alt="賞花鍾馗 繪畫作品展示圖">
+            </div>
+            <div>
+                <h1 class="hero-title">賞花鍾馗</h1>
+                <p class="hero-subtitle">作者：夏荊山 / 水墨設色紙本</p>
+            </div>
+        </section>
+
+        <section class="info-panel" aria-labelledby="info-heading">
+            <h2 id="info-heading">作品資訊</h2>
+            <table class="info-table">
+                <tr>
+                    <td>作品名：</td>
+                    <td>賞花鍾馗</td>
+                </tr>
+                <tr>
+                    <td>物件類型：</td>
+                    <td>繪畫</td>
+                </tr>
+                <tr>
+                    <td>作者：</td>
+                    <td>夏荊山</td>
+                </tr>
+                <tr>
+                    <td>媒體形式：</td>
+                    <td>水墨設色紙本</td>
+                </tr>
+                <tr>
+                    <td>尺寸(cm)：</td>
+                    <td>140.5x73.5cm</td>
+                </tr>
+                <tr>
+                    <td>創作年代：</td>
+                    <td>2011</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="analysis" aria-labelledby="analysis-heading">
+            <h2 id="analysis-heading">深度解析</h2>
+
+            <article class="analysis-block" aria-labelledby="meaning-label">
+                <span id="meaning-label" class="tag">寓意</span>
+                <p>畫中的紅袍鍾馗面容喜樂慈善，但他「一手握劍鞘代表權力與金錢，意有所指認為世俗一切都是水中月鏡中花，還會招災惹禍」。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="brushwork-label">
+                <span id="brushwork-label" class="tag">筆法</span>
+                <p>畫中隱士鍾馗身穿紅袍立於畫面中央，頭上的巾帽顛似斗笠，周遭伴隨著盛開綻放的花樹、石縫間開出的野花，整個畫面「墨韻與高彩的巧妙用色相互輝映，讓人聯想到桃花源與陶淵明」。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="color-label">
+                <span id="color-label" class="tag">色彩運用</span>
+                <p>整幅畫作將紅袍的「高彩」與山石花樹的「墨韻」拿捏得恰到好處，構圖主體鮮明且意境深遠，展現出極高的美學造詣。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="philosophy-label">
+                <span id="philosophy-label" class="tag">哲理與態度體現</span>
+                <p>權力與金錢是凡夫俗子一生盲目馳求、放不下的執念，也是無數痛苦與無明的根源。夏老師透過鍾馗將劍鞘握於手中、卻視之為「水中月、鏡中花」的意象，深刻體現了「神性超越」的哲理。真正的智慧與解脫，在於看透物質世界的虛妄。夏老師藉此引導眾生超越對名利的焦慮，從而獲得精神上的終極解脫。</p>
+                <p>這片繁花似錦、如桃花源般的理想世界，正是夏老師「萬物交感」哲理的具象化。當我們能像這位喜樂慈善的鍾馗一樣，放下對名利的執著，將身心沉浸在自然花草的純淨美感中，便能與天地和諧共振。夏老師透過這片美景告訴世人：放下貪念、安分守己，便能在日常中享受生命最真實的寧靜。</p>
+                <p>夏老師的佛畫藝術從不孤芳自賞，他讓藝術、宗教與世俗生活互為主體。他用鍾馗這個深入民間的象徵，搭配最接地氣的「不貪不正之財、心安體健」等道德勸誡，直接與大眾的生活經驗溝通。這份「圖文相輔相成，使觀者能身歷其境」的巧思，飽含著他心懷慈悲的「入世關懷」，旨在喚醒大眾的道德責任，洗滌社會的浮躁風氣。</p>
+                <p>到了2011年，夏老師在處理高彩與墨韻的衝撞、理想世界的營造時，依然展現出「不動如山」的控筆定力與法度。他將自身一生的禪定修養，踏踏實實地實踐在每一次的勾勒與設色中（知行合一）。這幅畫不只是藝術的展現，更是他將「生活藝術化、藝術修行化」的具體結晶。</p>
+            </article>
+        </section>
+
+        <section class="summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">簡言</h2>
+            <blockquote>
+                <p>在《賞花鍾馗》這幅如夢似幻的桃花源景致前，夏老師透過鍾馗那張慈悲喜樂的面容，溫柔地對我們說：世俗的榮華富貴不過是鏡花水月，與其在貪婪中招災惹禍，不如收攝心神、心安理得地面對當下。能在一花一草中感受到清淨與知足，那才是生命真正的福氣。</p>
+            </blockquote>
+        </section>
+    </main>
+</body>
+</html>
